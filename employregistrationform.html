@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Form</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <h2>Registration Form</h2>
+
+        <form id="myForm">
+
+            <label>First Name:</label>
+            <input type="text" id="firstName" placeholder="Enter first name">
+            <br>
+
+            <label>Last Name:</label>
+            <input type="text" id="lastName" placeholder="Enter last name">
+            <br>
+
+            <label>Address:</label>
+   
+           <textarea id="address" placeholder="Enter your address"></textarea>
+            <br>
+
+            <label>Email:</label>
+            <input type="email" id="email" placeholder="Enter your email">
+            <br>
+
+            <label>Password:</label>
+            <input type="password" id="password" placeholder="Enter password">
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </div>
+
+
+    <script>
+
+        document.getElementById("myForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let firstName = document.getElementById("firstName").value;
+            let lastName = document.getElementById("lastName").value;
+            let address = document.getElementById("address").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            if (firstName == "" || lastName == "" || address == "" ||
+                email == "" || password == "") {
+
+                document.getElementById("message").innerHTML =
+                    "Please fill all fields!";
+
+            } else {
+
+                document.getElementById("message").innerHTML =
+                    "Registration Successful!";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
